@@ -1,0 +1,1 @@
+BpmAppForAndroid是适配Bpm的插件化Android客户端，基于Small插件化框架
