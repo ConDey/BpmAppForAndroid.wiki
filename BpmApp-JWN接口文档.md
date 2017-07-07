@@ -18,9 +18,42 @@ XXXX代表标题的参数。
 
     bpmbridget.call("close");
 
-### 2.设置标题(如果有标题栏的话)
+### 2.设置标题栏(如果有标题栏的话)
+
+#### 2.1 显示/隐藏标题栏
     
-    bpmbridget.call("setTitle",{title: "XXXX"});
+    bpmbridget.call("setToolbarVisible",{visiable: "yes"});
+    // yes:显示  
+    // no:隐藏
+
+#### 2.2 修改标题栏背景颜色
+
+    bpmbridget.call("setToolbarBgColor",{bgColor: "#3892FF"});
+    // bgColor:颜色必须为十六进制颜色码
+
+#### 2.3 修改标题栏背景图片
+
+    bpmbridget.call("setToolbarBgImage",{bgImgUrl: "https://58.215.198.210:9997/bpmapp/bpm_toolbar_bg.png"});
+    // bgImgUrl:图片路径必须为图片在服务器上的绝对路径，如例子所示。
+
+#### 2.4 修改标题的UI
+
+    bpmbridget.call("setToolbarTextView",{title: "XXXX", fontSize: "19", fontColor: "#3892FF"});
+    // title:要显示的标题内容
+    // fontSize:标题的字体大小  
+    // fontColor:标题的字体颜色(十六进制颜色码)
+
+### 3.新建带JSWebView的原生页面
+
+    bpmbridget.call("newNativeViewWithJs",{url: "https://58.215.198.210:9997/bpmapp/newjswebview.html", title: "hello"});
+    // url:html页面在服务器上的绝对路径
+    // title:设置的页面标题
+
+
+
+    
+
+
     
 
 
