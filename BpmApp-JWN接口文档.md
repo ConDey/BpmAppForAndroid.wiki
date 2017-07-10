@@ -22,26 +22,26 @@ XXXX代表标题的参数。
 
 #### 2.1 显示/隐藏标题栏
     
-    bpmbridget.call("setToolbarVisible",{visiable: "yes"});
+    bpmbridget.call("setTitlebarVisible",{visiable: "yes"});
 
     // yes:显示  
     // no:隐藏
 
 #### 2.2 修改标题栏背景颜色
 
-    bpmbridget.call("setToolbarBgColor",{bgColor: "#3892FF"});
+    bpmbridget.call("setTitlebarBgColor",{bgColor: "#3892FF"});
 
     // bgColor:颜色必须为十六进制颜色码
 
 #### 2.3 修改标题栏背景图片
 
-    bpmbridget.call("setToolbarBgImage",{bgImgUrl: "https://58.215.198.210:9997/bpmapp/bpm_toolbar_bg.png"});
+    bpmbridget.call("setTitlebarBgImage",{bgImgUrl: "https://58.215.198.210:9997/bpmapp/bpm_toolbar_bg.png"});
 
     // bgImgUrl:图片路径必须为图片在服务器上的绝对路径，如例子所示。
 
 #### 2.4 修改标题的UI
 
-    bpmbridget.call("setToolbarTextView",{title: "XXXX", fontSize: "19", fontColor: "#3892FF"});
+    bpmbridget.call("setTitlebarTextView",{title: "XXXX", fontSize: "19", fontColor: "#3892FF"});
 
     // title:要显示的标题内容
     // fontSize:标题的字体大小  
@@ -49,7 +49,7 @@ XXXX代表标题的参数。
 
 ### 3.新建带JSWebView的原生页面
 
-    bpmbridget.call("newNativeViewWithJs",{url: "https://58.215.198.210:9997/bpmapp/newjswebview.html", title: "hello"});
+    bpmbridget.call("openWindow",{url: "https://58.215.198.210:9997/bpmapp/newjswebview.html", title: "hello"});
 
     // url:html页面在服务器上的绝对路径
     // title:设置的页面标题
