@@ -22,7 +22,7 @@ XXXX代表标题的参数。
 
 #### 2.1 显示/隐藏标题栏
     
-    bpmbridget.call("setTitlebarVisible",{visiable: "yes"});
+    bpmbridget.call("setTitlebarVisible",{visible: "yes"});
 
     // yes:显示  
     // no:隐藏
