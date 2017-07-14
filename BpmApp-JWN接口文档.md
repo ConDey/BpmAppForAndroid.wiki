@@ -35,7 +35,7 @@ XXXX代表标题的参数。
 
 #### 2.3 修改标题栏背景图片
 
-    bpmbridget.call("setTitlebarBgImage",{bgImgUrl: "https://58.215.198.210:9997/bpmapp/bpm_toolbar_bg.png"});
+    bpmbridget.call("setTitlebarBgImage",{bgImgUrl: "https://<IP地址>/bpmapp/bpm_toolbar_bg.png"});
 
     // bgImgUrl:图片路径必须为图片在服务器上的绝对路径，如例子所示。
 
@@ -49,7 +49,7 @@ XXXX代表标题的参数。
 
 ### 3.新建带JSWebView的原生页面
 
-    bpmbridget.call("openWindow",{url: "https://58.215.198.210:9997/bpmapp/newjswebview.html", title: "hello"});
+    bpmbridget.call("openWindow",{url: "https://<IP地址>/bpmapp/newjswebview.html", title: "hello"});
 
     // url:html页面在服务器上的绝对路径
     // title:设置的页面标题
