@@ -47,14 +47,36 @@ XXXX代表标题的参数。
     // fontSize:标题的字体大小  
     // fontColor:标题的字体颜色(十六进制颜色码)
 
-### 3.新建带JSWebView的原生页面
+#### 2.5 设置标题栏右边按钮
+    
+     bpmbridget.call("setTitlebarRightBtn", {"url": "https://<IP地址/域名>/bpmapp/bpm_toolbar_bg.png", "callback": "rightBtnCallback"});
+
+    // url:图片的url地址
+    // callback:js中回调方法的函数名称
+    
+    例：// 回调函数
+        function rightBtnCallback(result) {
+            alert("view is clicked!");
+        }
+
+    result为json格式 {success: "true", errorMsg: ""}
+
+
+### 3.窗口
+
+#### 3.1 新建窗口
 
     bpmbridget.call("openWindow",{url: "https://<IP地址/域名>/bpmapp/newjswebview.html", title: "hello"});
 
     // url:html页面在服务器上的绝对路径
     // title:设置的页面标题
 
+#### 3.2 新建窗口并结束当前窗口
 
+    bpmbridget.call("skipWindow",{url: "https://<IP地址/域名>/bpmapp/newjswebview.html", title: "hello"});
+
+    // url:html页面在服务器上的绝对路径
+    // title:设置的页面标题
 
     
 
