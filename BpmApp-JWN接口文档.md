@@ -78,6 +78,58 @@ XXXX代表标题的参数。
     // url:html页面在服务器上的绝对路径
     // title:设置的页面标题
 
+### 4.文件的上传与下载
+
+#### 4.1 文件上传
+
+    bpmbridget.call("uploadFile",{filePath: "xxxx"});
+
+    // filePath:文件在手机中的存储地址。例：(以安卓手机为例) /storage/emulated/0/1.pdf
+
+#### 4.2 文件下载
+
+    bpmbridget.call("downloadFile",{attachmentId: "402836585d4e8b78015d545xxxx2000b", attachmentName: "3.png"});
+
+    // attachmentId:文件在服务器端的ID
+    // attachmentName:自定义文件在本地保存的文件名
+
+### 5.当前用户信息
+
+#### 5.1 当前登录用户
+
+    bpmbridget.call("getUser",{callback: "getUserCallback"});
+     
+    // callback:js中回调方法的函数名称
+    
+    例：// 回调函数
+        function getUserCallback(result) {
+            alert(result);
+        }
+
+    result为json格式 {success: "true", 
+                     errorMsg: "", 
+                     datas: "{
+                          "departmentName": "软件研发部",
+                          "email": "123@qq.com",
+                          "fullName": "管理员",
+                          "mobile": "180****3967",
+                          "password": "1****1",
+                          "position": "",
+                          "username": "admin",   
+                              }"}
+
+#### 5.1 获取Token
+
+    bpmbridget.call("getToken", {callback: "getTokenCallback"});
+     
+    // callback:js中回调方法的函数名称
+    
+    例：// 回调函数
+        function getTokenCallback(result) {
+            alert(result)
+        }
+
+    result为json格式 {success: "true", errorMsg: "", token: "697***e2"}
     
 
 
