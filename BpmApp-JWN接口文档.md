@@ -1,6 +1,6 @@
 # 开始使用BpmApp JWN
 
-首先，在使用JWN接口之前，你必须获取JWN接口对象，新版本的JWN已经自动为网页获取了JS对象
+首先，在使用JWN接口之前，你必须获取JWN接口对象，新版本的JWN已经自动为网页获取了JS对象。
 
     var bpmbridget; // 我们可以直接使用bpmbridget来调用接口
 比如关闭当前的页面：
@@ -8,34 +8,38 @@
     bpmbridget.call("close");
 
 ## 关于数据传输的协议
-数据传输我们采用json的方式进行交互，比如设置标题传入的参数是
+JWN接口采用标准的JSON格式作为输入/输出协议。
 
-    {title: "XXXX"}
-XXXX代表标题的参数。
+### 输入标准格式
+比如设置标题栏显示/隐藏的Json输入如下所示：
+
+    {visible: true/fasle}
 
 ### 输出标准格式
+输出的标准格式通常带有下面两个参数：success和errorMsg,当success为false时，我们通常代码系统上的失败，errorMsg则输出错误详细信息。
+
     {success: true, errorMsg: ""}
 
 # BpmApp JWN接口列表
 
-### 1.关闭当前窗口
+### 1.关闭当前窗体
 
     bpmbridget.call("close");
 
-### 2.设置标题栏(如果有标题栏的话)
+### 2.设置标题栏
 
 #### 2.1 显示/隐藏标题栏
     
-    bpmbridget.call("setTitlebarVisible",{visible: "yes"});
-
-    // yes:显示  
-    // no:隐藏
+    bpmbridget.call("setTitlebarVisible", 
+                    {visible: true/fasle}, // true代表显示 false代表隐藏
+                    function(result){ alert(result);}  // 这里返回处理结果
+                   ); 
 
 #### 2.2 修改标题栏背景颜色
 
-    bpmbridget.call("setTitlebarBgColor",{bgColor: "#3892FF"});
-
-    // bgColor:颜色必须为十六进制颜色码
+     bpmbridget.call("setTitlebarBgColor",
+                     {bgColor: "#3892FF"}, // bgColor:颜色必须为十六进制颜色码
+                      function(result){ alert(result); });
 
 #### 2.3 修改标题栏背景图片
 
