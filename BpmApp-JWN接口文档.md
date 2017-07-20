@@ -4,6 +4,7 @@
 
     var bpmbridget; // 我们可以直接使用bpmbridget来调用接口
 比如关闭当前的页面：
+
     bpmbridget.call("close");
 
 ## 关于数据传输的协议
