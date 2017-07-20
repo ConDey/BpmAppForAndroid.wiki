@@ -1,9 +1,10 @@
 # 开始使用BpmApp JWN
 
-首先，在使用JWN接口之前，你必须获取JWN接口对象，获取方法如下所示：
+首先，在使用JWN接口之前，你必须获取JWN接口对象，新版本的JWN已经自动为网页获取了JS对象
 
-    var bpmbridget = getJsBridge();
-以后我们就通过bpmbridget对象来调用JWN接口。
+    var bpmbridget; // 我们可以直接使用bpmbridget来调用接口
+比如关闭当前的页面：
+    bpmbridget.call("close");
 
 ## 关于数据传输的协议
 数据传输我们采用json的方式进行交互，比如设置标题传入的参数是
