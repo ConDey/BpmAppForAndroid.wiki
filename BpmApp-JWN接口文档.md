@@ -12,7 +12,7 @@
 XXXX代表标题的参数。
 
 ### 输出标准格式
-
+    {success: true, errorMsg: ""}
 
 # BpmApp JWN接口列表
 
