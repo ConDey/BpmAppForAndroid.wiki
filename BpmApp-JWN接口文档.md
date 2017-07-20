@@ -32,14 +32,15 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
     
     bpmbridget.call("setTitlebarVisible", 
                     {visible: true/fasle}, // true代表显示 false代表隐藏
-                    function(result){ alert(result);}  // 这里返回处理结果
+                    function(result){ alert(result); }  // 这里返回处理结果
                    ); 
 
 #### 2.2 修改标题栏背景颜色
 
      bpmbridget.call("setTitlebarBgColor",
                      {bgColor: "#3892FF"}, // bgColor:颜色必须为十六进制颜色码
-                      function(result){ alert(result); });
+                     function(result){ alert(result); }
+                    );
 
 #### 2.3 修改标题栏背景图片
 
