@@ -49,6 +49,8 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
                     function(result){ alert(result); });
                    
 #### 设置标题栏右边按钮
+
+暂不支持
     
      
 ### 窗体相关
