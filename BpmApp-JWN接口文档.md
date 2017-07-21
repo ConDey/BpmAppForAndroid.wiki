@@ -22,123 +22,95 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 
 # BpmApp JWN接口列表
 
-### 1.关闭当前窗体
+### 设置标题栏
 
-    bpmbridget.call("close");
-
-### 2.设置标题栏
-
-#### 2.1 显示/隐藏标题栏
+#### 显示/隐藏标题栏
     
     bpmbridget.call("setTitlebarVisible", 
                     {visible: true/fasle}, // true代表显示 false代表隐藏
                     function(result){ alert(result); }  // 这里返回处理结果
                    ); 
 
-#### 2.2 修改标题栏背景颜色
+#### 修改标题栏背景颜色
 
      bpmbridget.call("setTitlebarBgColor",
                      {bgColor: "#3892FF"}, // bgColor:颜色必须为十六进制颜色码
                      function(result){ alert(result); }
                     );
 
-#### 2.3 修改标题栏背景图片
+#### 修改标题栏背景图片
 
-    bpmbridget.call("setTitlebarBgImage",{bgImgUrl: "https://<IP地址/域名>/bpmapp/bpm_toolbar_bg.png"});
+     bpmbridget.call("setTitlebarBgImage",
+                     {bgImgUrl: "https://xxxxxxxxxxxx/bg.png"}, // 图片的url地址
+                     function(result){  alert(result); }
+                    );
 
-    // bgImgUrl:图片路径必须为图片在服务器上的绝对路径，如例子所示。
+#### 修改标题属性
 
-#### 2.4 修改标题的UI
+    bpmbridget.call("setTitlebarTextView",
+                    {title: "XXXX", fontSize: "19", fontColor: "#3892FF"}, 
+                    function(result){ alert(result); }
+                   );
 
-    bpmbridget.call("setTitlebarTextView",{title: "XXXX", fontSize: "19", fontColor: "#3892FF"});
-
-    // title:要显示的标题内容
-    // fontSize:标题的字体大小  
-    // fontColor:标题的字体颜色(十六进制颜色码)
-
-#### 2.5 设置标题栏右边按钮
+#### 设置标题栏右边按钮
     
-     bpmbridget.call("setTitlebarRightBtn", {"url": "https://<IP地址/域名>/bpmapp/bpm_toolbar_bg.png", "callback": "rightBtnCallback"});
-
-    // url:图片的url地址
-    // callback:js中回调方法的函数名称
-    
-    例：// 回调函数
-        function rightBtnCallback(result) {
-            alert("view is clicked!");
-        }
-
-    result为json格式 {success: "true", errorMsg: ""}
-
-
-### 3.窗口
-
-#### 3.1 新建窗口
-
-    bpmbridget.call("openWindow",{url: "https://<IP地址/域名>/bpmapp/newjswebview.html", title: "hello"});
-
-    // url:html页面在服务器上的绝对路径
-    // title:设置的页面标题
-
-#### 3.2 新建窗口并结束当前窗口
-
-    bpmbridget.call("skipWindow",{url: "https://<IP地址/域名>/bpmapp/newjswebview.html", title: "hello"});
-
-    // url:html页面在服务器上的绝对路径
-    // title:设置的页面标题
-
-### 4.文件的上传与下载
-
-#### 4.1 文件上传
-
-    bpmbridget.call("uploadFile",{filePath: "xxxx"});
-
-    // filePath:文件在手机中的存储地址。例：(以安卓手机为例) /storage/emulated/0/1.pdf
-
-#### 4.2 文件下载
-
-    bpmbridget.call("downloadFile",{attachmentId: "402836585d4e8b78015d545xxxx2000b", attachmentName: "3.png"});
-
-    // attachmentId:文件在服务器端的ID
-    // attachmentName:自定义文件在本地保存的文件名
-
-### 5.当前用户信息
-
-#### 5.1 当前登录用户
-
-    bpmbridget.call("getUser",{callback: "getUserCallback"});
      
-    // callback:js中回调方法的函数名称
-    
-    例：// 回调函数
-        function getUserCallback(result) {
-            alert(result);
-        }
+### 窗体相关
 
-    result为json格式 {success: "true", 
-                     errorMsg: "", 
-                     datas: "{
-                          "departmentName": "软件研发部",
-                          "email": "123@qq.com",
-                          "fullName": "管理员",
-                          "mobile": "180****3967",
-                          "password": "1****1",
-                          "position": "",
-                          "username": "admin",   
-                              }"}
+#### 关闭当前窗体
 
-#### 5.1 获取Token
+    bpmbridget.call("close");
 
-    bpmbridget.call("getToken", {callback: "getTokenCallback"});
-     
-    // callback:js中回调方法的函数名称
-    
-    例：// 回调函数
-        function getTokenCallback(result) {
-            alert(result)
-        }
+#### 新建窗体
 
-    result为json格式 {success: "true", errorMsg: "", token: "697***e2"}
+    bpmbridget.call("startWindow",
+                    {url: "https://xxxxxxxxxx/webview.html", title: "hello"}
+                   );
+
+#### 新建窗口并结束当前窗口
+
+    bpmbridget.call("skipWindow",
+                    {url: "https://xxxxxxxxxx/webview.html", title: "hello"}
+                   );
+
+
+### 4.文件处理
+  
+通用的文件的上传和下载依赖的是BPM提供的通用的上传和下载接口，如有特殊接口，需要另外实现。
+
+#### 文件上传
+
+    bpmbridget.call("uploadFile",
+                    {filePath: "/storage/emulated/0/1.pdf"}, 
+                    function(result){ alert(result); } //这里会输出上传结果
+                    ); 
+
+#### 文件下载
+
+     bpmbridget.call("downloadFile",
+                     {attachmentId: "abc", attachmentName: "3.doc", autoOpen: true}, //如果设置了autoOpen，下载完成后会自动打开
+                     function(result){  alert(result); });
+
+#### 文件选择器
+
+
+#### 图片选择器(包括拍照)
+
+#### 视频选择器
+
+
+### 用户相关
+
+#### 当前登录用户
+
+    bpmbridget.call("getUser", 
+                    function(result){ alert(result); }  //result返回的是用户登录信息
+                    );
+
+#### 获取Token
+
+     bpmbridget.call("getToken", 
+                     function(result){ alert(result);}); //result返回的是Token信息
     
 
 
