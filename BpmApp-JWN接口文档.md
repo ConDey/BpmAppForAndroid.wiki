@@ -28,30 +28,26 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
     
     bpmbridget.call("setTitlebarVisible", 
                     {visible: true/fasle}, // true代表显示 false代表隐藏
-                    function(result){ alert(result); }  // 这里返回处理结果
-                   ); 
-
+                    function(result){ alert(result); });  // 这里返回处理结果
+                    
 #### 修改标题栏背景颜色
 
      bpmbridget.call("setTitlebarBgColor",
                      {bgColor: "#3892FF"}, // bgColor:颜色必须为十六进制颜色码
-                     function(result){ alert(result); }
-                    );
-
+                     function(result){ alert(result); });
+                    
 #### 修改标题栏背景图片
 
      bpmbridget.call("setTitlebarBgImage",
                      {bgImgUrl: "https://xxxxxxxxxxxx/bg.png"}, // 图片的url地址
-                     function(result){  alert(result); }
-                    );
-
+                     function(result){  alert(result); });
+                    
 #### 修改标题属性
 
     bpmbridget.call("setTitlebarTextView",
                     {title: "XXXX", fontSize: "19", fontColor: "#3892FF"}, 
-                    function(result){ alert(result); }
-                   );
-
+                    function(result){ alert(result); });
+                   
 #### 设置标题栏右边按钮
     
      
@@ -64,16 +60,13 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 #### 新建窗体
 
     bpmbridget.call("startWindow",
-                    {url: "https://xxxxxxxxxx/webview.html", title: "hello"}
-                   );
-
+                    {url: "https://xxxxxxxxxx/webview.html", title: "hello"});
+                   
 #### 新建窗口并结束当前窗口
 
     bpmbridget.call("skipWindow",
-                    {url: "https://xxxxxxxxxx/webview.html", title: "hello"}
-                   );
-
-
+                    {url: "https://xxxxxxxxxx/webview.html", title: "hello"});
+                  
 ### 4.文件处理
   
 通用的文件的上传和下载依赖的是BPM提供的通用的上传和下载接口，如有特殊接口，需要另外实现。
@@ -82,9 +75,8 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 
     bpmbridget.call("uploadFile",
                     {filePath: "/storage/emulated/0/1.pdf"}, 
-                    function(result){ alert(result); } //这里会输出上传结果
-                    ); 
-
+                    function(result){ alert(result); }); //这里会输出上传结果
+                    
 #### 文件下载
 
      bpmbridget.call("downloadFile",
@@ -93,27 +85,31 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 
 #### 文件选择器
 
+    bpmbridget.call("fileSelector", 
+                    {selectNum: 3}, 
+                    function(result) { alert(result); });
 
-#### 图片选择器(包括拍照)
+#### 图片选择器
+
+    bpmbridget.call("getImages", 
+                    {selectNum: 3}, 
+                    function(result) { alert(result); });
 
 #### 视频选择器
 
+    bpmbridget.call("getVideos", 
+                    {selectNum: 3}, 
+                    function(result) { alert(result); });
 
 ### 用户相关
 
 #### 当前登录用户
 
     bpmbridget.call("getUser", 
-                    function(result){ alert(result); }  //result返回的是用户登录信息
-                    );
-
+                    function(result){ alert(result); });  //result返回的是用户登录信息
+                    
 #### 获取Token
 
      bpmbridget.call("getToken", 
                      function(result){ alert(result);}); //result返回的是Token信息
     
-
-
-    
-
-
