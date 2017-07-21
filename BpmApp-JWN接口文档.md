@@ -68,6 +68,21 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 
     bpmbridget.call("skipWindow",
                     {url: "https://xxxxxxxxxx/webview.html", title: "hello"});
+
+
+#### 绑定退出键
+
+有的时候，我们需要绑定退出键来实现自己的逻辑，我们可以使用如下方法:
+
+      bpmbridget.call("bindBackBtn", 
+                      {callback: "tback"}, // 其中tback是自定义的js方法，当我们点击退出时，实际执行的是tback
+                      function(result) { alert(result); });
+
+#### 解绑退出键
+
+      bpmbridget.call("unbindBackBtn", function(result) {
+                    alert(result);
+               });
                   
 ### 4.文件处理
   
