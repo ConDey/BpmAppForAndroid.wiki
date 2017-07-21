@@ -64,7 +64,7 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
     bpmbridget.call("startWindow",
                     {url: "https://xxxxxxxxxx/webview.html", title: "hello"});
                    
-#### 新建窗口并结束当前窗口
+#### 新建窗体并结束当前窗体
 
     bpmbridget.call("skipWindow",
                     {url: "https://xxxxxxxxxx/webview.html", title: "hello"});
