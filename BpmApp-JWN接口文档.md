@@ -129,4 +129,10 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 
      bpmbridget.call("getToken", 
                      function(result){ alert(result);}); //result返回的是Token信息
+
+
+#### 人员选择
+     bpmbridget.call("userchoose", 
+                     {selectNum: 5, users:[{id:"1",name:"张三"},{id:"2",name:"李四"}]}, // users代表已选人员
+                     function(result) { alert(result);});
     
