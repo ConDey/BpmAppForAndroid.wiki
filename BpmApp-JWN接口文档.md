@@ -113,6 +113,11 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
                      {attachmentId: "abc", attachmentName: "3.doc", autoOpen: true}, //如果设置了autoOpen，下载完成后会自动打开
                      function(result){  alert(result); });
 
+#### 打开文件
+
+     bpmbridget.call("openFile",
+                     {openFilePath: "storage/emulated/0/1.png"});  //文件存储路径
+
 #### 文件选择器
 
     bpmbridget.call("fileSelector", 
@@ -155,16 +160,16 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
                       {toast:"5",     //toast信息内容，toastType有5种，设置后toast提醒的颜色不同
                        toastType:"info"});
 
-###Alert对话框
+### Alert对话框
 
-####Alert基本确认对话框
+#### Alert基本确认对话框
           
      bpmbridget.call("dialogShowAl",
                     {dialogTitle:"标题",     //对话框的提示标题和内容
                      dialogInfo:"内容"},
                      function(result){ alert(result);});
 
-####Alert对话框确认创建新窗体，windowType两种：startWindow，新建窗体；skipWindow：新建窗体并结束当前窗体
+#### Alert对话框确认创建新窗体，windowType两种：startWindow，新建窗体；skipWindow：新建窗体并结束当前窗体
 
      bpmbridget.call("dialogShowAc",
                      {dialogTitle:"标题",
@@ -173,20 +178,17 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
                       windowTitle: "hello",
                       windowType:"startWindow"});   
 
-###进度条
+### 进度条
 
-####进度条显示
+#### 进度条显示
 
      bpmbridget.call("progressShow");
 
-####进度条隐藏
+#### 进度条隐藏
 
      bpmbridget.call("progressCancel");
 
-###打开文件
 
-     bpmbridget.call("openFile",
-                     {openFilePath: "storage/emulated/0/1.png"});  //文件存储路径
 
 
     
