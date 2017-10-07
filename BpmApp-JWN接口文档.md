@@ -174,7 +174,7 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
      bpmbridget.call("dialogShowAc",
                      {dialogTitle:"标题",
                       dialogInfo:"内容",
-                      windowUrl: "https://58.215.198.210:9997/bpmapp/newjswebview.html",
+                      windowUrl: "https://XXXXXXXXXXXXXXXXXXXXXXXXXX",
                       windowTitle: "hello",
                       windowType:"startWindow"});   
 
