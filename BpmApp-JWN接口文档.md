@@ -50,21 +50,9 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
                    
 ### 设置标题栏右边按钮
 
-#### 设置标题栏右边按钮显示弹窗功能
+#### 
 
-     bpmbridget.call("setTitlebarRightBtn", 
-                    {imageUrl: "http://XXXXXXXXXX/images/logo/logo.png",  //按钮图片url地址
-                     dialogTitle:"标题",                  //弹窗提示标题
-                     dialogInfo:"XXXXXXX"},               //弹窗内容文字信息
-                    function(result){ alert(result);});
 
-#### 设置标题栏右边按钮新建窗体功能，windowType两种：startWindow，新建窗体；skipWindow：新建窗体并结束当前窗体
-
-      bpmbridget.call("setTitlebarRightBtnAc", 
-                     {imageUrl:"http://XXXXXXXXXX/images/logo/logo.png",  
-                      windowTitle:"PPPP",
-                      windowUrl:"https://XXXXXXXXXX/bpmapp/newjswebview.html",
-                      windowType:"startWindow"});
      
 ### 窗体相关
 
