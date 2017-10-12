@@ -157,7 +157,7 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 
 #### Alert触发自定义Js事件
 
-     bpmbridget.call("bindAlter",
+     bpmbridget.call("bindAlert",
                      {dialogTitle:"标题",   //对话框的提示标题和内容
                       dialogInfo:"内容",
                       callback: "toastShow"},   //toastShow为自定义js事件
