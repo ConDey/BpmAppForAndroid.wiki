@@ -154,21 +154,14 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
 
 ### Alert对话框
 
-#### Alert基本确认对话框
-          
-     bpmbridget.call("dialogShowAl",
-                    {dialogTitle:"标题",     //对话框的提示标题和内容
-                     dialogInfo:"内容"},
-                     function(result){ alert(result);});
 
-#### Alert对话框确认创建新窗体，windowType两种：startWindow，新建窗体；skipWindow：新建窗体并结束当前窗体
+#### Alert触发自定义Js事件
 
-     bpmbridget.call("dialogShowAc",
-                     {dialogTitle:"标题",
+     bpmbridget.call("bindAlter",
+                     {dialogTitle:"标题",   //对话框的提示标题和内容
                       dialogInfo:"内容",
-                      windowUrl: "https://XXXXXXXXXXXXXXXXXXXXXXXXXX",
-                      windowTitle: "hello",
-                      windowType:"startWindow"});   
+                      callback: "toastShow"},   //toastShow为自定义js事件
+                      function(result) {alert(result);});
 
 ### 进度条
 
