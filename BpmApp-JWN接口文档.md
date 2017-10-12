@@ -50,8 +50,11 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
                    
 ### 设置标题栏右边按钮
 
-#### 
-
+####设置右边标题栏按钮，并可以实现自己的逻辑，使用如下方法:
+      bpmbridget.call("bindRightBtn", 
+                      {imageUrl: "http://xxxxxxxxx.png",
+                      callback: "rightJs"}, // 其中rightJs是自定义的js方法，点击执行的是rightJs
+                      function(result) {alert(result);});
 
      
 ### 窗体相关
