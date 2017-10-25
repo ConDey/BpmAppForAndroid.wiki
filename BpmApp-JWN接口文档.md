@@ -174,6 +174,7 @@ JWN接口采用标准的JSON格式作为输入/输出协议。
      bpmbridget.call("progressCancel");
 
 
-
-
+#### 百度地图位置信息获取
+     bpmbridget.call("getLocation", 
+           function(result){ alert(result); });
     
